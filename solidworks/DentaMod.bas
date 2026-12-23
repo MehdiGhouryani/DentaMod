@@ -4,6 +4,7 @@ Private app As SldWorks.SldWorks
 Private stage As String
 Private tag As String
 Private folder As String
+Private activeManager As SldWorks.SketchManager
 
 Public Sub main()
     On Error GoTo failed
@@ -15,6 +16,8 @@ Public Sub main()
     Dim matrix(0 To 15) As Double, data As Variant, actual As Variant
     Dim pose As SldWorks.MathTransform, k As Long
 
+    folder = ""
+    Set activeManager = Nothing
     stage = "Templates"
     Set app = Application.SldWorks
     Set fs = CreateObject("Scripting.FileSystemObject")
@@ -28,6 +31,7 @@ Public Sub main()
     Set shell = CreateObject("Shell.Application")
     Set dest = shell.BrowseForFolder(0, "Select a short local folder for a new project", 1)
     If dest Is Nothing Then Exit Sub
+    Require fs.FolderExists(dest.Self.Path), "Select a local folder."
     tag = "DM_" & Format$(Now, "yymmdd_hhnnss") & IIf(choice = vbYes, "_A", "_B")
     folder = fs.BuildPath(dest.Self.Path, tag)
     Require Len(folder) < 180, "Choose a shorter path."
@@ -69,7 +73,13 @@ Public Sub main()
     MsgBox "Eight parts and assembly saved in " & folder, vbInformation
     Exit Sub
 failed:
-    MsgBox stage & ": " & Err.Description & vbCrLf & "Check partial output: " & folder, vbCritical
+    Dim reason As String
+    reason = stage & " [" & Err.Number & "] " & Err.Description
+    On Error Resume Next
+    If Not activeManager Is Nothing Then activeManager.AddToDB = False
+    Set activeManager = Nothing
+    If Len(folder) > 0 Then reason = reason & vbCrLf & "Check partial output: " & folder
+    MsgBox reason, vbCritical
 End Sub
 
 Private Sub Require(ByVal condition As Boolean, ByVal reason As String)
@@ -147,6 +157,7 @@ Private Function BuildPart(ByVal n As Long, ByVal wide As Boolean, ByVal tpl As 
     Require plane.Select2(False, 0), "Select front plane."
     sm.InsertSketch True
     Require Not sm.ActiveSketch Is Nothing, "Sketch unavailable."
+    Set activeManager = sm
     sm.AddToDB = True
     For j = 0 To UBound(points) Step 2
         k = (j + 2) Mod (UBound(points) + 1)
@@ -156,7 +167,9 @@ Private Function BuildPart(ByVal n As Long, ByVal wide As Boolean, ByVal tpl As 
     Next j
     Set seg = sm.CreateCenterLine(-0.01, 0#, 0#, -0.001, 0#, 0#)
     sm.AddToDB = False
+    Set activeManager = Nothing
     Require Not seg Is Nothing, "Missing revolve axis."
+    stage = title & " / revolve"
     Set sketchFeature = sm.ActiveSketch
     sm.InsertSketch True
     doc.ClearSelection2 True
@@ -167,16 +180,23 @@ Private Function BuildPart(ByVal n As Long, ByVal wide As Boolean, ByVal tpl As 
     Set feat = doc.FeatureManager.FeatureRevolve2(True, True, False, False, False, False, _
         0, 0, 6.28318530717959, 0#, False, False, 0#, 0#, 0, 0#, 0#, True, True, True)
     Require Not feat Is Nothing, "Revolve failed."
-    If n = 2 Then CutWindow doc, plane
+    If n = 2 Then
+        stage = title & " / window"
+        CutWindow doc, plane
+    End If
+    stage = title & " / validation"
     Require doc.EditRebuild3, "Part rebuild failed."
     bodies = part.GetBodies2(0, False)
     Require IsArray(bodies), "Missing solid."
     Require UBound(bodies) = 0, "Expected a single solid."
     Set body = bodies(0)
     mass = body.GetMassProperties(1#)
-    Require Abs(mass(3)*1000000000# - expected) < 0.1, "Volume mismatch."
+    Require IsArray(mass), "No mass properties."
+    Require Abs(mass(3)*1000000000# - expected) < 0.1, _
+        "Volume (mm^3): " & mass(3)*1000000000# & " expected " & expected
     If n = 2 Then Require mass(2) < 0#, "Window on wrong side."
     BuildPart = folder & "\" & tag & "_" & title & ".SLDPRT"
+    stage = title & " / save"
     SaveModel doc, BuildPart
 End Function
 
@@ -187,12 +207,14 @@ Private Sub CutWindow(ByVal doc As SldWorks.ModelDoc2, ByVal plane As SldWorks.F
     Require plane.Select2(False, 0), "Window plane unavailable."
     sm.InsertSketch True
     Require Not sm.ActiveSketch Is Nothing, "Window sketch unavailable."
+    Set activeManager = sm
     sm.AddToDB = True
     sm.CreateLine 0.012, -0.003, 0#, 0.038, -0.003, 0#
     sm.CreateArc 0.038, 0#, 0#, 0.038, -0.003, 0#, 0.038, 0.003, 0#, 1
     sm.CreateLine 0.038, 0.003, 0#, 0.012, 0.003, 0#
     sm.CreateArc 0.012, 0#, 0#, 0.012, 0.003, 0#, 0.012, -0.003, 0#, 1
     sm.AddToDB = False
+    Set activeManager = Nothing
     Set profile = sm.ActiveSketch
     sm.InsertSketch True
     doc.ClearSelection2 True
