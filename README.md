@@ -2,9 +2,9 @@
 
 طرح مفهومی اپلیکاتور بی‌حسی دندان‌پزشکی با دو گریپ قابل‌تعویض · نسخهٔ ۰٫۷
 
-**[دانلود پکیج](https://github.com/MehdiGhouryani/DentaMod/raw/refs/heads/main/submission/DentaMod-07.zip)**
+**[مشاهدهٔ پوشهٔ پروژه](submission/)**
 
-پس از استخراج، `CAD/DentaMod07.step` را در SolidWorks باز کنید.
+برای باز کردن اسمبلی، همهٔ فایل‌های `SolidWorks` را در یک پوشه نگه دارید و `DentaMod07.SLDASM` را باز کنید. مدل مستقل در `CAD/DentaMod07.step` قرار دارد.
 
 ## نمای ایزومتریک (Isometric)
 
