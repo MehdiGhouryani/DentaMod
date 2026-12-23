@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370">
+<rect width="1000" height="370" fill="#f3f7fa"/>
+<g font-family="sans-serif" fill="#153044">
+<text x="65" y="48" font-size="25" font-weight="bold">DentaMod / 01</text>
+<text x="935" y="47" font-size="16" text-anchor="end">AXIAL SECTION   ·   XZ   /   mm</text>
+<polygon points="65.00,140.00 65.00,170.00 75.00,175.00 115.00,190.00 135.00,190.00 135.00,184.50 155.00,184.50 155.00,125.50 135.00,125.50 135.00,120.00 115.00,120.00 75.00,135.00" fill="#304960" stroke="#17344b"/>
+<polygon points="135.00,185.00 135.00,190.00 375.00,190.00 375.00,186.00 405.00,186.00 405.00,185.00" fill="#76a596" stroke="#17344b"/>
+<polygon points="135.00,120.00 135.00,125.00 180.00,125.00 180.00,120.00" fill="#76a596" stroke="#17344b"/>
+<polygon points="340.00,125.00 405.00,125.00 405.00,124.00 375.00,124.00 375.00,120.00 340.00,120.00" fill="#76a596" stroke="#17344b"/>
+<polygon points="155.00,184.00 375.00,184.00 375.00,126.00 155.00,126.00" fill="#9ad9f0" stroke="#17344b"/>
+<polygon points="375.00,187.00 375.00,200.00 390.00,205.00 410.00,205.00 430.00,200.00 510.00,200.00 550.00,207.50 575.00,207.50 575.00,196.00 405.00,196.00 405.00,187.00" fill="#00af9e" stroke="#17344b"/>
+<polygon points="375.00,110.00 375.00,123.00 405.00,123.00 405.00,114.00 575.00,114.00 575.00,102.50 550.00,102.50 510.00,110.00 430.00,110.00 410.00,105.00 390.00,105.00" fill="#00af9e" stroke="#17344b"/>
+<polygon points="405.00,190.00 405.00,195.00 575.00,195.00 575.00,207.50 585.00,210.00 890.00,210.00 890.00,190.00" fill="#b4c5d4" stroke="#17344b"/>
+<polygon points="405.00,115.00 405.00,120.00 890.00,120.00 890.00,100.00 585.00,100.00 575.00,102.50 575.00,115.00" fill="#b4c5d4" stroke="#17344b"/>
+<polygon points="405.00,189.00 680.00,189.00 680.00,121.00 405.00,121.00" fill="#536e93" stroke="#17344b"/>
+<polygon points="680.00,189.00 865.00,189.00 865.00,121.00 680.00,121.00" fill="#45bba8" stroke="#17344b"/>
+<polygon points="865.00,121.00 865.00,189.00 890.00,189.00 890.00,210.00 915.00,210.00 930.00,200.00 935.00,185.00 935.00,125.00 930.00,110.00 915.00,100.00 890.00,100.00 890.00,121.00" fill="#304960" stroke="#17344b"/>
+<path d="M45 155H955" stroke="#39566e" stroke-dasharray="8 4"/>
+<path d="M65 188V249M935 195V249M65 238H465M535 238H935" stroke="#39566e" fill="none"/>
+<text x="500" y="244" text-anchor="middle" font-size="19">174</text>
+<rect x="65" y="279" width="14" height="14" fill="#304960"/>
+<text x="87" y="292" font-size="15">01  BluntCover</text>
+<rect x="287" y="279" width="14" height="14" fill="#76a596"/>
+<text x="309" y="292" font-size="15">02  WindowSleeve</text>
+<rect x="509" y="279" width="14" height="14" fill="#9ad9f0"/>
+<text x="531" y="292" font-size="15">03  DummyCartridge</text>
+<rect x="731" y="279" width="14" height="14" fill="#00af9e"/>
+<text x="753" y="292" font-size="15">04  Grip</text>
+<rect x="65" y="313" width="14" height="14" fill="#b4c5d4"/>
+<text x="87" y="326" font-size="15">05  Housing</text>
+<rect x="287" y="313" width="14" height="14" fill="#536e93"/>
+<text x="309" y="326" font-size="15">06  DriveEnvelope</text>
+<rect x="509" y="313" width="14" height="14" fill="#45bba8"/>
+<text x="531" y="326" font-size="15">07  PowerEnvelope</text>
+<rect x="731" y="313" width="14" height="14" fill="#304960"/>
+<text x="753" y="326" font-size="15">08  RearCap</text>
+</g></svg>

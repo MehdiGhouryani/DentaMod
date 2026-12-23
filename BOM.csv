@@ -1,0 +1,9 @@
+Component,Qty,Start_X_mm,Length_mm,Max_OD_mm
+01_BluntCover,1,0.0,18.0,14.0
+02_WindowSleeve,1,14.0,54.0,14.0
+03_DummyCartridge,1,18.0,44.0,11.6
+04_Grip,1,62.0,40.0,21.0
+05_Housing,1,68.0,97.0,22.0
+06_DriveEnvelope,1,68.0,55.0,13.6
+07_PowerEnvelope,1,123.0,37.0,13.6
+08_RearCap,1,160.0,14.0,22.0
