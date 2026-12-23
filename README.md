@@ -2,6 +2,12 @@
 
 طراحی مفهومی اپلیکاتور ماژولار بی‌حسی دندان‌پزشکی برای پروژه کارشناسی مهندسی پزشکی
 
+## نسخه ۰٫۷ | گریپ با شیار راهنما
+
+[دانلود بسته](https://github.com/MehdiGhouryani/DentaMod/raw/refs/heads/main/downloads/DentaMod07.zip) · [راهنما و نتایج آزمون](v07/README.md) · [مقاطع و ابعاد](v07/Review07.pdf)
+
+![نمای انفجاری](v07/exploded.jpg)
+
 ## نسخه ۰٫۶ | مطالعه طراحی صنعتی
 
 [دانلود مدل یازده‌قطعه‌ای](https://github.com/MehdiGhouryani/DentaMod/raw/refs/heads/main/downloads/DentaMod06.zip) · [راهنمای طرح جدید](v06/README.md)
